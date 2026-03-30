@@ -1,0 +1,24 @@
+---
+
+- name: Simple Web Server
+  hosts: localhost
+  connection: local
+  become: yes
+
+
+  tasks:
+    - name: Install Apache
+      dnf:
+        name: httpd
+        state: present
+
+    - name: Copy File
+      copy: 
+        src: index.html
+        dest: /var/www/html/index.html
+
+    - name: Start Apache
+      service:
+        name: httpd
+        state: started
+
